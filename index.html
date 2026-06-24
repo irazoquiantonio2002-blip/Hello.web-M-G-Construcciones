@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="M&G Construcciones — Albañilería, Tabla Roca, Remodelaciones y Construcción en General en Irapuato. Precios bajos, trabajo honesto y funcional. Cotiza sin compromiso." />
+  <meta name="keywords" content="construcciones Irapuato, albañilería Irapuato, tabla roca Irapuato, remodelaciones Irapuato, M&G Construcciones, construcción Irapuato Guanajuato" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="M&G Construcciones — Remodelamos Tu Espacio en Irapuato" />
+  <meta property="og:description" content="Albañilería, Tabla Roca, Construcción en General y Reparaciones. Precios bajos, trabajo honesto. Cotiza sin compromiso al 462 528 6952." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <title>M&G Construcciones — Remodelaciones Irapuato</title>
+
+  <!-- Google Fonts: Inter + Bebas Neue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              yellow: '#F5B800',
+              gold:   '#E0AA00',
+              dark:   '#0E0E0E',
+              card:   '#181818',
+              gray:   '#252525',
+              muted:  '#777777',
+            }
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            bebas: ['"Bebas Neue"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-[#0E0E0E] font-inter text-white overflow-x-hidden">
+
+  <!-- ================================================================
+       LOADER PREMIUM
+  ================================================================ -->
+  <div id="siteLoader" class="loader-wrap">
+    <div class="loader-bg"></div>
+
+    <!-- Orbes decorativos del loader -->
+    <div class="loader-orb loader-orb-1"></div>
+    <div class="loader-orb loader-orb-2"></div>
+
+    <div class="loader-content">
+      <!-- Logo animado -->
+      <div class="loader-logo-ring">
+        <svg class="loader-ring-svg" viewBox="0 0 120 120">
+          <circle class="loader-ring-track" cx="60" cy="60" r="52"/>
+          <circle class="loader-ring-fill"  cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="loader-logo-badge">
+          <div class="bg-white rounded-xl p-2 flex items-center justify-center">
+            <img src="imagenes/logo.png" alt="M&G Construcciones" class="w-14 h-14 object-contain" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Nombre empresa -->
+      <p class="loader-brand-name">CONSTRUCCIONES</p>
+      <p class="loader-brand-sub">Irapuato, Guanajuato</p>
+
+      <!-- Barra de progreso -->
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-fill" id="loaderBar"></div>
+      </div>
+      <p class="loader-percent" id="loaderPercent">0%</p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       NAVBAR
+  ================================================================ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-[70px] md:h-[80px]">
+
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="bg-white rounded-xl px-2 py-1 shadow-[0_2px_12px_rgba(0,0,0,0.3)] group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+          <img src="imagenes/logo.png" alt="M&G Construcciones"
+               class="h-10 md:h-11 w-auto object-contain" />
+        </div>
+        <div class="hidden sm:block leading-none">
+          <p class="font-bebas text-xl md:text-2xl text-white tracking-widest">M&amp;G CONSTRUCCIONES</p>
+          <p class="text-[10px] text-brand-muted tracking-[0.2em] uppercase mt-0.5">Irapuato, Gto.</p>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <li><a href="#inicio"     class="nav-link text-white/60 hover:text-brand-yellow transition-colors duration-200">Inicio</a></li>
+        <li><a href="#servicios"  class="nav-link text-white/60 hover:text-brand-yellow transition-colors duration-200">Servicios</a></li>
+        <li><a href="#beneficios" class="nav-link text-white/60 hover:text-brand-yellow transition-colors duration-200">Beneficios</a></li>
+        <li><a href="#proceso"    class="nav-link text-white/60 hover:text-brand-yellow transition-colors duration-200">Proceso</a></li>
+        <li><a href="#contacto"   class="nav-link text-white/60 hover:text-brand-yellow transition-colors duration-200">Contacto</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <a href="https://wa.me/524625286952?text=Hola%2C%20quiero%20cotizar%20un%20proyecto" target="_blank"
+         class="hidden md:flex items-center gap-2 bg-brand-yellow text-black font-bold text-xs px-5 py-2.5 rounded-full hover:bg-brand-gold transition-all duration-300 hover:scale-105 hover:shadow-[0_0_24px_rgba(245,184,0,0.4)]">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Cotizar Ahora
+      </a>
+
+      <!-- Hamburger -->
+      <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menú">
+        <span class="ham w-6 h-0.5 bg-white block transition-all duration-300"></span>
+        <span class="ham w-6 h-0.5 bg-white block transition-all duration-300"></span>
+        <span class="ham w-4  h-0.5 bg-white block transition-all duration-300"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#181818] border-t border-white/8 px-5 pt-4 pb-5">
+      <ul class="flex flex-col gap-3 text-sm font-medium mb-4">
+        <li><a href="#inicio"     class="mob-link block py-1.5 text-white/70 hover:text-brand-yellow border-b border-white/5">Inicio</a></li>
+        <li><a href="#servicios"  class="mob-link block py-1.5 text-white/70 hover:text-brand-yellow border-b border-white/5">Servicios</a></li>
+        <li><a href="#beneficios" class="mob-link block py-1.5 text-white/70 hover:text-brand-yellow border-b border-white/5">Beneficios</a></li>
+        <li><a href="#proceso"    class="mob-link block py-1.5 text-white/70 hover:text-brand-yellow border-b border-white/5">Proceso</a></li>
+        <li><a href="#contacto"   class="mob-link block py-1.5 text-white/70 hover:text-brand-yellow">Contacto</a></li>
+      </ul>
+      <a href="https://wa.me/524625286952" target="_blank"
+         class="flex items-center justify-center gap-2 bg-brand-yellow text-black font-bold text-sm px-5 py-3 rounded-full w-full">
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </header>
+
+
+  <!-- ================================================================
+       HERO SECTION — BIG TECH LEVEL
+  ================================================================ -->
+  <section id="inicio" class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- IMAGEN DE FONDO con parallax -->
+    <div class="hero-bg-img absolute inset-0 z-0"
+         style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80');
+                background-size: cover;
+                background-position: center;">
+    </div>
+
+    <!-- CAPAS DE OVERLAY -->
+    <div class="absolute inset-0 z-[1] bg-black/75"></div>
+    <div class="hero-radial absolute inset-0 z-[2] pointer-events-none"></div>
+
+    <!-- ORBES DE LUZ ANIMADOS -->
+    <div class="hero-orb hero-orb-1 z-[2]"></div>
+    <div class="hero-orb hero-orb-2 z-[2]"></div>
+    <div class="hero-orb hero-orb-3 z-[2]"></div>
+
+    <!-- ANILLOS RIPPLE TIPO GOTA DE AGUA -->
+    <div class="hero-ripple-ring ring-1 z-[3]"></div>
+    <div class="hero-ripple-ring ring-2 z-[3]"></div>
+    <div class="hero-ripple-ring ring-3 z-[3]"></div>
+
+    <!-- DEGRADADO INFERIOR -->
+    <div class="absolute bottom-0 left-0 right-0 h-48 z-[4] bg-gradient-to-t from-[#0E0E0E] via-[#0E0E0E]/40 to-transparent pointer-events-none"></div>
+
+    <!-- CANVAS PARTÍCULAS -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full z-[5] pointer-events-none"></canvas>
+
+    <!-- FORMAS GEOMÉTRICAS DECORATIVAS -->
+    <div class="geo geo-1 absolute top-28 right-14 w-20 h-20 border border-[#F5B800]/20 z-[5]" style="transform:rotate(45deg)"></div>
+    <div class="geo geo-2 absolute bottom-36 left-8  w-14 h-14 border border-[#F5B800]/25 z-[5]" style="transform:rotate(12deg)"></div>
+    <div class="geo geo-3 absolute top-[65%] right-[28%] w-7 h-7 bg-[#F5B800]/20 z-[5]" style="transform:rotate(45deg)"></div>
+    <div class="geo geo-4 absolute top-[22%] left-[18%] w-4 h-4 bg-[#F5B800]/30 rounded-full z-[5]"></div>
+    <!-- Anillo giratorio decorativo -->
+    <div class="geo geo-spin absolute top-[15%] right-[8%] w-32 h-32 border border-[#F5B800]/8 rounded-full z-[5]"></div>
+
+    <!-- CURSOR GLOW -->
+    <div class="cursor-glow z-[6]" id="cursorGlow"></div>
+
+    <!-- CONTENIDO CENTRADO -->
+    <div class="relative z-[10] w-full max-w-5xl mx-auto px-5 lg:px-8 text-center py-32">
+
+      <!-- Badge -->
+      <div class="hero-anim anim-badge inline-flex items-center gap-2 bg-[#F5B800]/10 border border-[#F5B800]/30 rounded-full px-4 py-1.5 mb-8 backdrop-blur-sm">
+        <span class="w-1.5 h-1.5 bg-[#F5B800] rounded-full" style="animation:pulse 2s cubic-bezier(0.4,0,0.6,1) infinite"></span>
+        <span class="text-[#F5B800] text-[11px] font-semibold tracking-[0.2em] uppercase">Irapuato, Guanajuato</span>
+      </div>
+
+      <!-- Headline — cada línea animada independientemente -->
+      <div class="overflow-hidden">
+        <span class="hero-anim anim-title-1 block font-bebas text-[60px] sm:text-[80px] md:text-[100px] lg:text-[116px] text-white leading-none" style="filter:drop-shadow(0 4px 20px rgba(0,0,0,0.8))">REMODELAMOS</span>
+      </div>
+      <div class="overflow-hidden">
+        <span class="hero-anim anim-title-2 block font-bebas text-[60px] sm:text-[80px] md:text-[100px] lg:text-[116px] leading-none" style="color:#F5B800;text-shadow:0 0 80px rgba(245,184,0,0.45),0 4px 20px rgba(0,0,0,0.8)">TU ESPACIO</span>
+      </div>
+      <div class="overflow-hidden mt-2">
+        <span class="hero-anim anim-title-3 block font-bebas text-[22px] sm:text-[30px] md:text-[38px] lg:text-[44px] text-white/40 tracking-[0.22em] leading-none">CON CALIDAD REAL</span>
+      </div>
+
+      <!-- Subtítulo -->
+      <p class="hero-anim anim-sub mt-7 text-white/60 text-sm md:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
+        Albañilería, Tabla Roca, Construcción General y Reparaciones en Irapuato.<br/>
+        <strong class="text-white/85 font-semibold">Trabajo honesto, funcional y sin cuentos.</strong> Cotiza gratis hoy.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-anim anim-ctas flex flex-wrap gap-4 mt-10 justify-center">
+        <a href="https://wa.me/524625286952?text=Hola%2C%20quiero%20cotizar%20sin%20compromiso" target="_blank"
+           class="cta-primary cta-pulse flex items-center gap-2.5 bg-[#F5B800] text-black font-bold text-sm px-9 py-4 rounded-full">
+          <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+          Cotiza Sin Compromiso
+        </a>
+        <a href="#servicios"
+           class="flex items-center gap-2 border border-white/20 text-white/75 font-semibold text-sm px-8 py-4 rounded-full hover:border-[#F5B800]/60 hover:text-[#F5B800] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5">
+          Ver Servicios
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+      </div>
+
+      <!-- Trust pills -->
+      <div class="hero-anim anim-trust flex flex-wrap gap-5 mt-9 justify-center">
+        <span class="flex items-center gap-1.5 text-white/45 text-xs">
+          <svg class="w-3.5 h-3.5 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Trabajo garantizado
+        </span>
+        <span class="flex items-center gap-1.5 text-white/45 text-xs">
+          <svg class="w-3.5 h-3.5 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Cotización gratuita
+        </span>
+        <span class="flex items-center gap-1.5 text-white/45 text-xs">
+          <svg class="w-3.5 h-3.5 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Precios bajos
+        </span>
+        <span class="flex items-center gap-1.5 text-white/45 text-xs">
+          <svg class="w-3.5 h-3.5 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Trabajamos en Irapuato
+        </span>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="flex flex-wrap gap-4 justify-center mt-14">
+        <div class="stat-card hero-anim anim-stat bg-black/55 border border-white/10 rounded-2xl px-5 py-4 backdrop-blur-md text-left min-w-[140px]" style="--delay:0ms">
+          <p class="font-bebas text-3xl text-[#F5B800] leading-none">+200</p>
+          <p class="text-white/40 text-[11px] mt-0.5">Proyectos realizados</p>
+        </div>
+        <div class="stat-card hero-anim anim-stat bg-[#F5B800] rounded-2xl px-5 py-4 text-left min-w-[130px]" style="--delay:100ms;box-shadow:0 0 30px rgba(245,184,0,0.25)">
+          <p class="font-bebas text-3xl text-black leading-none">100%</p>
+          <p class="text-black/55 text-[11px] mt-0.5">Satisfacción</p>
+        </div>
+        <div class="stat-card hero-anim anim-stat bg-black/55 border border-white/10 rounded-2xl px-5 py-4 backdrop-blur-md text-left min-w-[140px]" style="--delay:200ms">
+          <div class="flex gap-0.5 mb-1.5">
+            <svg class="w-3 h-3 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-3 h-3 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-3 h-3 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-3 h-3 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-3 h-3 text-[#F5B800]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-white/45 text-[11px]">5.0 Calificación</p>
+        </div>
+        <div class="stat-card hero-anim anim-stat bg-black/55 border border-white/10 rounded-2xl px-5 py-4 backdrop-blur-md text-left min-w-[130px]" style="--delay:300ms">
+          <p class="font-bebas text-3xl text-[#F5B800] leading-none">+5 años</p>
+          <p class="text-white/40 text-[11px] mt-0.5">De experiencia</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div id="scrollHint" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-[10] opacity-0 transition-opacity duration-700">
+      <span class="text-[10px] text-white/40 tracking-[0.25em] uppercase">Scroll</span>
+      <div class="scroll-mouse w-5 h-8 border border-white/20 rounded-full flex justify-center pt-1.5">
+        <div class="scroll-wheel w-1 h-1.5 bg-white/40 rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       SERVICIOS
+  ================================================================ -->
+  <section id="servicios" class="py-24 md:py-32 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <span class="text-brand-yellow text-[11px] font-semibold tracking-[0.25em] uppercase">Lo que hacemos</span>
+        <h2 class="font-bebas text-[48px] md:text-[64px] text-white mt-3 leading-none">NUESTROS SERVICIOS</h2>
+        <p class="text-white/45 text-sm md:text-base mt-3 max-w-lg mx-auto">Desde pequeñas reparaciones hasta obras completas. Cubrimos todo lo que tu espacio necesita.</p>
+      </div>
+
+      <!-- Grid con imágenes reales -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Albañilería -->
+        <article class="service-card reveal bg-[#181818] border border-white/7 rounded-2xl overflow-hidden cursor-default group hover:border-brand-yellow/35 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80"
+                 alt="Albañilería — levantamiento de muros y aplanados"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-black/30 to-transparent"></div>
+            <div class="absolute top-3 left-3 w-9 h-9 bg-brand-yellow rounded-lg flex items-center justify-center shadow-lg">
+              <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bebas text-2xl text-white group-hover:text-brand-yellow transition-colors mb-2">ALBAÑILERÍA</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Levantamiento de muros, pisos, aplanados, firmes y toda clase de trabajos de albañilería para tu hogar o negocio.</p>
+            <div class="mt-4 pt-4 border-t border-white/6 text-brand-yellow text-[11px] font-semibold flex items-center gap-1.5">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Acabados de calidad
+            </div>
+          </div>
+        </article>
+
+        <!-- Tabla Roca -->
+        <article class="service-card reveal bg-[#181818] border border-white/7 rounded-2xl overflow-hidden cursor-default group hover:border-brand-yellow/35 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1617791160505-6f00504e3519?auto=format&fit=crop&w=600&q=80"
+                 alt="Tabla Roca — instalación de muros y plafones de drywall"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-black/30 to-transparent"></div>
+            <div class="absolute top-3 left-3 w-9 h-9 bg-brand-yellow rounded-lg flex items-center justify-center shadow-lg">
+              <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6z"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bebas text-2xl text-white group-hover:text-brand-yellow transition-colors mb-2">TABLA ROCA</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Instalación de muros, plafones y divisiones. Modernos, rápidos de instalar, ideales para interiores residenciales y comerciales.</p>
+            <div class="mt-4 pt-4 border-t border-white/6 text-brand-yellow text-[11px] font-semibold flex items-center gap-1.5">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Instalación profesional
+            </div>
+          </div>
+        </article>
+
+        <!-- Construcción General -->
+        <article class="service-card reveal bg-[#181818] border border-white/7 rounded-2xl overflow-hidden cursor-default group hover:border-brand-yellow/35 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1541888086425-d81bb19240f5?auto=format&fit=crop&w=600&q=80"
+                 alt="Construcción General — obras desde cero"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-black/30 to-transparent"></div>
+            <div class="absolute top-3 left-3 w-9 h-9 bg-brand-yellow rounded-lg flex items-center justify-center shadow-lg">
+              <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bebas text-2xl text-white group-hover:text-brand-yellow transition-colors mb-2">CONSTRUCCIÓN GENERAL</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Obras desde cero, ampliaciones, segundas plantas y todo tipo de proyectos de construcción en Irapuato y alrededores.</p>
+            <div class="mt-4 pt-4 border-t border-white/6 text-brand-yellow text-[11px] font-semibold flex items-center gap-1.5">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Proyectos a tu medida
+            </div>
+          </div>
+        </article>
+
+        <!-- Reparaciones -->
+        <article class="service-card reveal bg-[#181818] border border-white/7 rounded-2xl overflow-hidden cursor-default group hover:border-brand-yellow/35 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80"
+                 alt="Reparaciones — arreglo de grietas, humedad e impermeabilización"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-black/30 to-transparent"></div>
+            <div class="absolute top-3 left-3 w-9 h-9 bg-brand-yellow rounded-lg flex items-center justify-center shadow-lg">
+              <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bebas text-2xl text-white group-hover:text-brand-yellow transition-colors mb-2">REPARACIONES</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Filtraciones, grietas, humedad, techos, impermeabilización y todo tipo de reparaciones. Rápido, efectivo y sin complicaciones.</p>
+            <div class="mt-4 pt-4 border-t border-white/6 text-brand-yellow text-[11px] font-semibold flex items-center gap-1.5">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Diagnóstico gratuito
+            </div>
+          </div>
+        </article>
+
+        <!-- Adecuaciones -->
+        <article class="service-card reveal bg-[#181818] border border-white/7 rounded-2xl overflow-hidden cursor-default group hover:border-brand-yellow/35 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-all duration-300">
+          <div class="relative h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80"
+                 alt="Adecuaciones — remodelación de cocinas y baños"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-black/30 to-transparent"></div>
+            <div class="absolute top-3 left-3 w-9 h-9 bg-brand-yellow rounded-lg flex items-center justify-center shadow-lg">
+              <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bebas text-2xl text-white group-hover:text-brand-yellow transition-colors mb-2">ADECUACIONES</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Remodelación de baños, cocinas, locales comerciales y espacios residenciales. Transformamos tu espacio sin gastar de más.</p>
+            <div class="mt-4 pt-4 border-t border-white/6 text-brand-yellow text-[11px] font-semibold flex items-center gap-1.5">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Diseño y ejecución
+            </div>
+          </div>
+        </article>
+
+        <!-- CTA card -->
+        <article class="reveal relative rounded-2xl overflow-hidden flex flex-col justify-between hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(245,184,0,0.3)] transition-all duration-300 min-h-[320px]">
+          <!-- Imagen de fondo de la card CTA — planos y herramientas de construcción -->
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80"
+               alt="Cotiza tu proyecto — planos y herramientas de construcción"
+               class="absolute inset-0 w-full h-full object-cover"/>
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-yellow/92 to-brand-gold/95"></div>
+          <div class="relative z-10 p-6 flex flex-col h-full justify-between">
+            <div>
+              <p class="font-bebas text-[11px] text-black/50 tracking-[0.2em] uppercase mb-2">¿Tienes un proyecto?</p>
+              <h3 class="font-bebas text-3xl text-black leading-tight mb-3">COTIZA HOY<br/>SIN COSTO</h3>
+              <p class="text-black/65 text-sm leading-relaxed">Cuéntanos qué necesitas y en pocas horas tienes tu presupuesto.</p>
+            </div>
+            <a href="https://wa.me/524625286952?text=Hola%2C%20quiero%20una%20cotización" target="_blank"
+               class="mt-6 flex items-center justify-center gap-2 bg-black text-white font-bold text-sm px-5 py-3 rounded-full hover:bg-[#222] transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       GALERÍA DE PROYECTOS — nueva sección
+  ================================================================ -->
+  <section class="py-24 md:py-28 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+      <div class="text-center mb-14 reveal">
+        <span class="text-brand-yellow text-[11px] font-semibold tracking-[0.25em] uppercase">Trabajos reales</span>
+        <h2 class="font-bebas text-[48px] md:text-[64px] text-white mt-3 leading-none">NUESTROS PROYECTOS</h2>
+        <p class="text-white/45 text-sm md:text-base mt-3 max-w-xl mx-auto">Resultados que hablan por sí solos. Cada proyecto es un compromiso con la calidad.</p>
+      </div>
+
+      <!-- Galería masonry 3 columnas -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+
+        <!-- Foto grande izquierda -->
+        <div class="reveal gallery-item col-span-2 lg:col-span-1 row-span-2 relative rounded-2xl overflow-hidden group" style="min-height:300px">
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=80"
+               alt="Interior moderno remodelado — M&G Construcciones"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-5">
+            <div>
+              <p class="font-bebas text-lg text-brand-yellow">REMODELACIÓN INTERIOR</p>
+              <p class="text-white/70 text-xs">Acabados premium · Irapuato</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila derecha arriba -->
+        <div class="reveal gallery-item relative rounded-2xl overflow-hidden group" style="height:200px">
+          <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80"
+               alt="Pintura y acabados — trabajador pintando muro en Irapuato"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+            <p class="font-bebas text-brand-yellow text-base">PINTURA Y ACABADOS</p>
+          </div>
+        </div>
+
+        <div class="reveal gallery-item relative rounded-2xl overflow-hidden group" style="height:200px">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+               alt="Piso de concreto pulido — M&G Construcciones"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+            <p class="font-bebas text-brand-yellow text-base">PISOS Y FIRMES</p>
+          </div>
+        </div>
+
+        <!-- Fila inferior -->
+        <div class="reveal gallery-item relative rounded-2xl overflow-hidden group" style="height:220px">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=80"
+               alt="Baño renovado — M&G Construcciones"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+            <p class="font-bebas text-brand-yellow text-base">BAÑOS</p>
+          </div>
+        </div>
+
+        <div class="reveal gallery-item relative rounded-2xl overflow-hidden group" style="height:220px">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80"
+               alt="Cocina remodelada — M&G Construcciones"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+            <p class="font-bebas text-brand-yellow text-base">COCINAS</p>
+          </div>
+        </div>
+
+        <div class="reveal gallery-item relative rounded-2xl overflow-hidden group" style="height:220px">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80"
+               alt="Fachada y exterior — M&G Construcciones"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-4">
+            <p class="font-bebas text-brand-yellow text-base">FACHADAS</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA galería -->
+      <div class="text-center mt-10 reveal">
+        <a href="https://wa.me/524625286952?text=Hola%2C%20quiero%20ver%20más%20proyectos%20y%20cotizar" target="_blank"
+           class="inline-flex items-center gap-2 border border-brand-yellow/40 text-brand-yellow font-semibold text-sm px-7 py-3 rounded-full hover:bg-brand-yellow hover:text-black transition-all duration-300 hover:scale-105">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+          Ver más proyectos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       BENEFICIOS
+  ================================================================ -->
+  <section id="beneficios" class="py-24 md:py-32 bg-[#141414]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <span class="text-brand-yellow text-[11px] font-semibold tracking-[0.25em] uppercase">¿Por qué elegirnos?</span>
+        <h2 class="font-bebas text-[48px] md:text-[64px] text-white mt-3 leading-none">NUESTROS COMPROMISOS</h2>
+        <p class="text-white/45 text-sm md:text-base mt-3 max-w-lg mx-auto">Más que construir, nos comprometemos a hacer el trabajo bien desde el primer día.</p>
+      </div>
+
+      <!-- Layout 2 col: imagen izquierda + cards derecha -->
+      <div class="grid lg:grid-cols-[1fr_1.4fr] gap-8 mb-8">
+
+        <!-- Imagen lateral grande -->
+        <div class="reveal relative rounded-2xl overflow-hidden min-h-[420px] lg:min-h-0 group">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80"
+               alt="Equipo profesional de M&G Construcciones en obra"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+          <!-- Overlay oscuro gradiente -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+          <!-- Tag amarillo en la imagen -->
+          <div class="absolute top-5 left-5 flex items-center gap-2 bg-brand-yellow/90 backdrop-blur-sm text-black text-[11px] font-bold px-3 py-1.5 rounded-full">
+            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Trabajo certificado
+          </div>
+          <!-- Texto inferior sobre la imagen -->
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <p class="font-bebas text-2xl text-white leading-tight mb-1">+5 AÑOS DE EXPERIENCIA<br/>EN IRAPUATO</p>
+            <p class="text-white/55 text-xs">Personal capacitado · Herramienta profesional · Resultados garantizados</p>
+          </div>
+        </div>
+
+        <!-- Grid de beneficios -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="benefit-card reveal flex gap-4 bg-[#0E0E0E] border border-white/7 rounded-2xl p-5 hover:border-brand-yellow/25 transition-all duration-300">
+            <div class="flex-shrink-0 w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bebas text-xl text-white mb-1">TRABAJO GARANTIZADO</h4>
+              <p class="text-white/45 text-sm">Si algo no quedó bien, lo corregimos sin costo adicional.</p>
+            </div>
+          </div>
+          <div class="benefit-card reveal flex gap-4 bg-[#0E0E0E] border border-white/7 rounded-2xl p-5 hover:border-brand-yellow/25 transition-all duration-300">
+            <div class="flex-shrink-0 w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bebas text-xl text-white mb-1">PRECIOS BAJOS Y JUSTOS</h4>
+              <p class="text-white/45 text-sm">El precio real desde el inicio, sin costos ocultos ni sorpresas.</p>
+            </div>
+          </div>
+          <div class="benefit-card reveal flex gap-4 bg-[#0E0E0E] border border-white/7 rounded-2xl p-5 hover:border-brand-yellow/25 transition-all duration-300">
+            <div class="flex-shrink-0 w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bebas text-xl text-white mb-1">ENTREGA A TIEMPO</h4>
+              <p class="text-white/45 text-sm">Respetamos los plazos acordados sin excusas ni demoras.</p>
+            </div>
+          </div>
+          <div class="benefit-card reveal flex gap-4 bg-[#0E0E0E] border border-white/7 rounded-2xl p-5 hover:border-brand-yellow/25 transition-all duration-300">
+            <div class="flex-shrink-0 w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bebas text-xl text-white mb-1">EQUIPO PROFESIONAL</h4>
+              <p class="text-white/45 text-sm">Personal capacitado, puntual y comprometido con cada obra.</p>
+            </div>
+          </div>
+          <div class="benefit-card reveal flex gap-4 bg-[#0E0E0E] border border-white/7 rounded-2xl p-5 hover:border-brand-yellow/25 transition-all duration-300">
+            <div class="flex-shrink-0 w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bebas text-xl text-white mb-1">COBERTURA EN IRAPUATO</h4>
+              <p class="text-white/45 text-sm">Trabajamos en toda la ciudad y zonas cercanas.</p>
+            </div>
+          </div>
+          <div class="benefit-card reveal flex gap-4 bg-[#0E0E0E] border border-white/7 rounded-2xl p-5 hover:border-brand-yellow/25 transition-all duration-300">
+            <div class="flex-shrink-0 w-10 h-10 bg-brand-yellow/10 rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-bebas text-xl text-white mb-1">ATENCIÓN DIRECTA</h4>
+              <p class="text-white/45 text-sm">Hablas directo con quien hace la obra. Sin intermediarios.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila de fotos mini — cada una muestra un tipo de trabajo distinto -->
+      <div class="grid grid-cols-3 md:grid-cols-6 gap-3 mt-6">
+        <!-- Albañilería — muros de ladrillo -->
+        <div class="reveal relative rounded-xl overflow-hidden group" style="height:100px">
+          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=300&q=70" alt="Albañilería" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+          <span class="absolute bottom-1 left-0 right-0 text-center text-white/70 text-[9px] font-semibold tracking-widest uppercase">Albañilería</span>
+        </div>
+        <!-- Tabla Roca — instalación drywall -->
+        <div class="reveal relative rounded-xl overflow-hidden group" style="height:100px">
+          <img src="https://images.unsplash.com/photo-1617791160505-6f00504e3519?auto=format&fit=crop&w=300&q=70" alt="Tabla Roca" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+          <span class="absolute bottom-1 left-0 right-0 text-center text-white/70 text-[9px] font-semibold tracking-widest uppercase">Tabla Roca</span>
+        </div>
+        <!-- Construcción — estructura -->
+        <div class="reveal relative rounded-xl overflow-hidden group" style="height:100px">
+          <img src="https://images.unsplash.com/photo-1541888086425-d81bb19240f5?auto=format&fit=crop&w=300&q=70" alt="Construcción" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+          <span class="absolute bottom-1 left-0 right-0 text-center text-white/70 text-[9px] font-semibold tracking-widest uppercase">Construcción</span>
+        </div>
+        <!-- Reparaciones — mantenimiento -->
+        <div class="reveal relative rounded-xl overflow-hidden group" style="height:100px">
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=300&q=70" alt="Reparaciones" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+          <span class="absolute bottom-1 left-0 right-0 text-center text-white/70 text-[9px] font-semibold tracking-widest uppercase">Reparaciones</span>
+        </div>
+        <!-- Baño — adecuación terminada -->
+        <div class="reveal relative rounded-xl overflow-hidden group" style="height:100px">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=300&q=70" alt="Baños" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+          <span class="absolute bottom-1 left-0 right-0 text-center text-white/70 text-[9px] font-semibold tracking-widest uppercase">Baños</span>
+        </div>
+        <!-- Cocina remodelada -->
+        <div class="reveal relative rounded-xl overflow-hidden group" style="height:100px">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=300&q=70" alt="Cocinas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+          <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+          <span class="absolute bottom-1 left-0 right-0 text-center text-white/70 text-[9px] font-semibold tracking-widest uppercase">Cocinas</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       PROCESO
+  ================================================================ -->
+  <section id="proceso" class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-yellow/20 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <span class="text-brand-yellow text-[11px] font-semibold tracking-[0.25em] uppercase">Así trabajamos</span>
+        <h2 class="font-bebas text-[48px] md:text-[64px] text-white mt-3 leading-none">PROCESO SIMPLE Y CLARO</h2>
+        <p class="text-white/45 text-sm md:text-base mt-3 max-w-lg mx-auto">Del primer contacto a la obra terminada, sin complicaciones.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <!-- Desktop connector -->
+        <div class="hidden lg:block absolute top-[80px] left-[15%] right-[15%] h-px bg-gradient-to-r from-brand-yellow/15 via-brand-yellow/40 to-brand-yellow/15 z-0"></div>
+
+        <!-- Paso 1 -->
+        <div class="step-card reveal relative z-10">
+          <div class="relative rounded-2xl overflow-hidden mb-5 group" style="height:180px">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=500&q=80"
+                 alt="Contacto — escríbenos por WhatsApp para cotizar"
+                 class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 to-black/20"></div>
+            <div class="absolute top-3 left-1/2 -translate-x-1/2 inline-flex w-[56px] h-[56px] bg-brand-yellow rounded-full font-bebas text-3xl text-black items-center justify-center shadow-[0_0_24px_rgba(245,184,0,0.5)]">1</div>
+          </div>
+          <h4 class="font-bebas text-xl text-white mb-2 text-center">CONTACTO</h4>
+          <p class="text-white/45 text-sm text-center">Escríbenos por WhatsApp o llámanos. Cuéntanos qué necesitas y dónde.</p>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="step-card reveal relative z-10">
+          <div class="relative rounded-2xl overflow-hidden mb-5 group" style="height:180px">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=500&q=80"
+                 alt="Visita y cotización — inspector midiendo espacio en obra"
+                 class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 to-black/20"></div>
+            <div class="absolute top-3 left-1/2 -translate-x-1/2 inline-flex w-[56px] h-[56px] bg-[#181818] border-2 border-brand-yellow rounded-full font-bebas text-3xl text-brand-yellow items-center justify-center">2</div>
+          </div>
+          <h4 class="font-bebas text-xl text-white mb-2 text-center">VISITA Y COTIZACIÓN</h4>
+          <p class="text-white/45 text-sm text-center">Vamos al sitio, revisamos el trabajo y te damos un precio claro sin compromiso.</p>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="step-card reveal relative z-10">
+          <div class="relative rounded-2xl overflow-hidden mb-5 group" style="height:180px">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=500&q=80"
+                 alt="Inicio de obra — construcción en Irapuato"
+                 class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 to-black/20"></div>
+            <div class="absolute top-3 left-1/2 -translate-x-1/2 inline-flex w-[56px] h-[56px] bg-[#181818] border-2 border-brand-yellow rounded-full font-bebas text-3xl text-brand-yellow items-center justify-center">3</div>
+          </div>
+          <h4 class="font-bebas text-xl text-white mb-2 text-center">INICIO DE OBRA</h4>
+          <p class="text-white/45 text-sm text-center">Acordamos fechas y materiales. Comenzamos puntualmente y trabajamos limpio.</p>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="step-card reveal relative z-10">
+          <div class="relative rounded-2xl overflow-hidden mb-5 group" style="height:180px">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=500&q=80"
+                 alt="Entrega terminada — espacio remodelado"
+                 class="w-full h-full object-cover transition-transform duration-600 group-hover:scale-105" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 to-black/20"></div>
+            <div class="absolute top-3 left-1/2 -translate-x-1/2 inline-flex w-[56px] h-[56px] bg-[#181818] border-2 border-brand-yellow rounded-full font-bebas text-3xl text-brand-yellow items-center justify-center">4</div>
+          </div>
+          <h4 class="font-bebas text-xl text-white mb-2 text-center">ENTREGA Y GARANTÍA</h4>
+          <p class="text-white/45 text-sm text-center">Entregamos terminado, revisamos contigo y te dejamos con garantía de satisfacción.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       BANNER CTA VISUAL — con foto de obra real de fondo
+  ================================================================ -->
+  <section class="relative overflow-hidden" style="min-height:500px">
+    <!-- Foto de remodelación terminada de fondo — resultado final del trabajo -->
+    <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?auto=format&fit=crop&w=1920&q=80"
+         alt="Trabajo terminado en Irapuato — M&G Construcciones"
+         class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy"/>
+    <!-- Overlay amarillo oscuro -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#E0AA00]/97 via-[#F5B800]/93 to-[#F5C200]/90"></div>
+    <!-- Grid pattern -->
+    <div class="absolute inset-0 grid-pattern opacity-8"></div>
+    <!-- Círculos decorativos -->
+    <div class="absolute -top-24 -right-24 w-80 h-80 bg-black/10 rounded-full"></div>
+    <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-black/10 rounded-full"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-5 lg:px-8 text-center py-28 reveal">
+      <p class="text-black/50 text-[11px] font-semibold tracking-[0.25em] uppercase mb-4">Nuestra promesa</p>
+      <h2 class="font-bebas text-[52px] sm:text-[68px] md:text-[80px] text-black leading-none mb-6">
+        "QUE QUEDE BIEN<br class="hidden sm:block"/>Y A BUEN PRECIO"
+      </h2>
+      <p class="text-black/65 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+        Eso es lo que nos mueve. Trabajo honesto, funcional y sin cuentos. Si buscas a alguien de confianza para remodelar o construir en Irapuato, somos la opción correcta.
+      </p>
+      <!-- Mini galería inline — cada imagen un tipo de trabajo distinto -->
+      <div class="flex gap-3 justify-center mb-10 flex-wrap">
+        <!-- Muro de ladrillo / albañilería -->
+        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=120&h=80&q=70"
+             alt="Albañilería" class="rounded-xl w-20 h-14 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 shadow-lg" loading="lazy"/>
+        <!-- Interior moderno remodelado -->
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=120&h=80&q=70"
+             alt="Interior remodelado" class="rounded-xl w-20 h-14 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 shadow-lg" loading="lazy"/>
+        <!-- Cocina renovada -->
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=120&h=80&q=70"
+             alt="Cocina remodelada" class="rounded-xl w-20 h-14 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 shadow-lg hidden sm:block" loading="lazy"/>
+        <!-- Baño moderno -->
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=120&h=80&q=70"
+             alt="Baño renovado" class="rounded-xl w-20 h-14 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 shadow-lg hidden sm:block" loading="lazy"/>
+        <!-- Fachada exterior -->
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=120&h=80&q=70"
+             alt="Fachada" class="rounded-xl w-20 h-14 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 shadow-lg hidden md:block" loading="lazy"/>
+      </div>
+      <a href="https://wa.me/524625286952?text=Hola%2C%20quiero%20cotizar%20mi%20proyecto" target="_blank"
+         class="inline-flex items-center gap-3 bg-black text-white font-bold text-sm px-9 py-4 rounded-full hover:bg-[#1a1a1a] hover:scale-105 hover:shadow-2xl transition-all duration-300">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Cotizar Ahora — 462 528 6952
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CONTACTO Y MAPA
+  ================================================================ -->
+  <section id="contacto" class="py-24 md:py-32 bg-[#141414]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <span class="text-brand-yellow text-[11px] font-semibold tracking-[0.25em] uppercase">Contáctanos</span>
+        <h2 class="font-bebas text-[48px] md:text-[64px] text-white mt-3 leading-none">HABLEMOS DE TU PROYECTO</h2>
+        <p class="text-white/45 text-sm md:text-base mt-3 max-w-lg mx-auto">Mándanos un mensaje o escríbenos por WhatsApp. Respondemos rápido.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+
+        <!-- Form -->
+        <div class="reveal">
+
+          <!-- Imagen de contexto: equipo listo para atender tu proyecto -->
+          <div class="relative rounded-2xl overflow-hidden mb-6 group" style="height:180px">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
+                 alt="Equipo de M&G Construcciones revisando planos de proyecto"
+                 class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center px-6 gap-4">
+              <div class="bg-white rounded-xl p-1.5 flex-shrink-0 shadow-lg">
+                <img src="imagenes/logo.png" alt="M&G" class="h-10 w-auto object-contain"/>
+              </div>
+              <div>
+                <p class="font-bebas text-xl text-white leading-tight">RESPONDEMOS RÁPIDO</p>
+                <p class="text-white/60 text-xs mt-0.5">Lun–Sáb · 8am a 7pm · WhatsApp inmediato</p>
+                <p class="text-brand-yellow text-xs font-bold mt-1">462 528 6952</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="space-y-4" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-white/50 text-[10px] font-semibold tracking-[0.15em] uppercase mb-2">Nombre *</label>
+                <input type="text" name="nombre" required placeholder="Tu nombre"
+                       class="w-full bg-[#0E0E0E] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-brand-yellow/50 transition-colors" />
+              </div>
+              <div>
+                <label class="block text-white/50 text-[10px] font-semibold tracking-[0.15em] uppercase mb-2">Teléfono *</label>
+                <input type="tel" name="telefono" required placeholder="462 000 0000"
+                       class="w-full bg-[#0E0E0E] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-brand-yellow/50 transition-colors" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-white/50 text-[10px] font-semibold tracking-[0.15em] uppercase mb-2">Tipo de servicio</label>
+              <select name="servicio"
+                      class="w-full bg-[#0E0E0E] border border-white/10 rounded-xl px-4 py-3 text-white/70 text-sm focus:outline-none focus:border-brand-yellow/50 transition-colors">
+                <option value="">Selecciona un servicio...</option>
+                <option value="albanileria">Albañilería</option>
+                <option value="tabla-roca">Tabla Roca</option>
+                <option value="construccion">Construcción General</option>
+                <option value="reparacion">Reparaciones</option>
+                <option value="adecuacion">Adecuaciones / Remodelación</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-white/50 text-[10px] font-semibold tracking-[0.15em] uppercase mb-2">Descripción del proyecto *</label>
+              <textarea name="mensaje" required rows="4" placeholder="Cuéntanos qué necesitas, dónde está ubicado y cualquier detalle..."
+                        class="w-full bg-[#0E0E0E] border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-brand-yellow/50 transition-colors resize-none"></textarea>
+            </div>
+            <button type="submit"
+                    class="w-full bg-brand-yellow text-black font-bold py-4 rounded-xl text-sm hover:bg-brand-gold hover:shadow-[0_0_30px_rgba(245,184,0,0.35)] transition-all duration-300 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+              Enviar por WhatsApp
+            </button>
+          </form>
+
+          <!-- Info pills -->
+          <div class="flex flex-wrap gap-3 mt-5">
+            <a href="tel:4625286952" class="flex items-center gap-2 bg-[#0E0E0E] border border-white/10 rounded-full px-4 py-2 text-white/50 text-xs hover:border-brand-yellow/35 hover:text-brand-yellow transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              462 528 6952
+            </a>
+            <span class="flex items-center gap-2 bg-[#0E0E0E] border border-white/10 rounded-full px-4 py-2 text-white/50 text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              Irapuato, Guanajuato
+            </span>
+            <span class="flex items-center gap-2 bg-[#0E0E0E] border border-white/10 rounded-full px-4 py-2 text-white/50 text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Lun–Sáb 8am–7pm
+            </span>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal rounded-2xl overflow-hidden border border-white/10 min-h-[320px]">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59849.13!2d-101.4424!3d20.6768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842bbf2e3f9b5c6b%3A0x1f5a4b3e6f5b5e6f!2sIrapuato%2C%20Guanajuato%2C%20M%C3%A9xico!5e0!3m2!1ses!2smx!4v1700000000000"
+            width="100%"
+            height="100%"
+            style="border:0;min-height:320px;filter:invert(90%) hue-rotate(180deg) saturate(0.6);"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Irapuato, Guanajuato — M&G Construcciones">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer class="bg-black border-t border-white/6 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/6">
+
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-white rounded-xl px-2 py-1 shadow-[0_2px_12px_rgba(0,0,0,0.4)] flex-shrink-0">
+              <img src="imagenes/logo.png" alt="M&G Construcciones"
+                   class="h-12 w-auto object-contain" />
+            </div>
+            <div>
+              <p class="font-bebas text-xl text-white tracking-wider">M&amp;G CONSTRUCCIONES</p>
+              <p class="text-brand-muted text-[10px] tracking-[0.2em]">IRAPUATO, GTO.</p>
+            </div>
+          </div>
+          <p class="text-white/35 text-sm leading-relaxed max-w-xs">Trabajo honesto, funcional y sin cuentos. Remodelamos y construimos en Irapuato con calidad real y precios justos.</p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h5 class="font-bebas text-lg text-white mb-4 tracking-wider">NAVEGACIÓN</h5>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inicio"     class="text-white/40 hover:text-brand-yellow transition-colors">Inicio</a></li>
+            <li><a href="#servicios"  class="text-white/40 hover:text-brand-yellow transition-colors">Servicios</a></li>
+            <li><a href="#beneficios" class="text-white/40 hover:text-brand-yellow transition-colors">Beneficios</a></li>
+            <li><a href="#proceso"    class="text-white/40 hover:text-brand-yellow transition-colors">Proceso</a></li>
+            <li><a href="#contacto"   class="text-white/40 hover:text-brand-yellow transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h5 class="font-bebas text-lg text-white mb-4 tracking-wider">CONTACTO</h5>
+          <ul class="space-y-3 text-sm text-white/40">
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-brand-yellow flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+              <a href="https://wa.me/524625286952" target="_blank" class="hover:text-brand-yellow transition-colors">462 528 6952</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-brand-yellow flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              Irapuato, Guanajuato, México
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-brand-yellow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Lunes a Sábado, 8am – 7pm
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8 text-xs text-white/25">
+        <p>© 2024 M&amp;G Construcciones. Todos los derechos reservados.</p>
+        <p>Irapuato, Guanajuato, México</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       BOTÓN FLOTANTE WHATSAPP (esquina inferior izquierda)
+  ================================================================ -->
+  <a href="https://wa.me/524625286952?text=Hola%2C%20me%20interesa%20cotizar%20un%20proyecto"
+     target="_blank"
+     id="whatsappBtn"
+     class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_8px_32px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform duration-300"
+     aria-label="Contactar por WhatsApp">
+    <!-- Pulse ring -->
+    <span class="wa-pulse absolute inset-0 rounded-full bg-[#25D366]"></span>
+    <svg class="relative w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.835L.057 23.25a.75.75 0 0 0 .918.919l5.438-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-5.001-1.38l-.36-.213-3.726 1.004 1.007-3.617-.234-.374A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+    </svg>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>

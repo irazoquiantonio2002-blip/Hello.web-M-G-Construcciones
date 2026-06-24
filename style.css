@@ -1,0 +1,705 @@
+/* =============================================================
+   M&G CONSTRUCCIONES — style.css
+   Big Tech Level: Loader + Hero animations + Premium effects
+   Solo CSS avanzado + JS nativo (sin librerías externas)
+============================================================= */
+
+/* ---- Variables globales ---- */
+:root {
+  --yellow:      #F5B800;
+  --yellow-dark: #E0AA00;
+  --yellow-glow: rgba(245, 184, 0, 0.35);
+  --dark:        #0E0E0E;
+  --card:        #181818;
+  --white:       #ffffff;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---- Reset base ---- */
+html { scroll-behavior: smooth; }
+
+::selection { background: var(--yellow); color: #000; }
+
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 3px; }
+
+/* ============================================================
+   LOADER PREMIUM
+============================================================= */
+.loader-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Fondo negro del loader */
+.loader-bg {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0a;
+}
+
+/* Orbes decorativos del fondo del loader */
+.loader-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: loaderOrbFloat 4s ease-in-out infinite alternate;
+}
+.loader-orb-1 {
+  width: 400px; height: 400px;
+  top: -100px; left: -100px;
+  background: radial-gradient(circle, rgba(245,184,0,0.08) 0%, transparent 70%);
+  animation-delay: 0s;
+}
+.loader-orb-2 {
+  width: 350px; height: 350px;
+  bottom: -80px; right: -80px;
+  background: radial-gradient(circle, rgba(245,184,0,0.06) 0%, transparent 70%);
+  animation-delay: 1.5s;
+}
+@keyframes loaderOrbFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(20px, 20px) scale(1.1); }
+}
+
+/* Contenido central del loader */
+.loader-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Anillo SVG girador */
+.loader-logo-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+}
+
+.loader-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spinRing 2s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+.loader-ring-track {
+  fill: none;
+  stroke: rgba(245, 184, 0, 0.1);
+  stroke-width: 3;
+}
+
+.loader-ring-fill {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 326;
+  stroke-dashoffset: 245;
+  filter: drop-shadow(0 0 6px var(--yellow));
+}
+
+/* Badge logo en el centro del anillo */
+.loader-logo-badge {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20,20,20,0.6);
+}
+
+.loader-logo-badge > div {
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Nombre y subtítulo */
+.loader-brand-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 4px;
+  animation: loaderTextPulse 2s ease-in-out infinite;
+}
+.loader-brand-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 32px;
+}
+
+@keyframes loaderTextPulse {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1;   }
+}
+
+/* Barra de progreso */
+.loader-bar-wrap {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--yellow-dark), var(--yellow));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px var(--yellow-glow);
+}
+.loader-percent {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: rgba(245,184,0,0.5);
+}
+
+/* Estado de salida del loader */
+.loader-wrap.loader-exit {
+  animation: loaderFadeOut 0.8s var(--ease-in-out) forwards;
+}
+@keyframes loaderFadeOut {
+  0%   { opacity: 1; transform: scale(1); }
+  60%  { opacity: 0; transform: scale(1.03); }
+  100% { opacity: 0; transform: scale(1.03); pointer-events: none; }
+}
+
+/* ============================================================
+   CURSOR GLOW (efecto seguidor del mouse)
+============================================================= */
+.cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(245,184,0,0.05) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s linear, opacity 0.3s ease;
+  opacity: 0;
+}
+
+/* ============================================================
+   NAVBAR
+============================================================= */
+#navbar {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s var(--ease-in-out),
+              border-color 0.4s var(--ease-in-out),
+              box-shadow 0.4s var(--ease-in-out);
+}
+#navbar.scrolled {
+  background: rgba(14,14,14,0.96);
+  border-bottom-color: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+}
+
+/* ============================================================
+   HERO SECTION
+============================================================= */
+.hero-section {
+  background: #0a0a0a;
+  isolation: isolate;
+}
+
+/* Imagen de fondo */
+.hero-bg-img {
+  will-change: transform;
+  transform: scale(1.1);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out), transform 0.05s linear;
+}
+.hero-bg-img.is-visible {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Overlay radial "gota de agua" */
+.hero-radial {
+  background: radial-gradient(
+    ellipse 72% 68% at 50% 50%,
+    rgba(245, 184, 0, 0.07) 0%,
+    rgba(245, 184, 0, 0.03) 35%,
+    transparent 70%
+  );
+  animation: heroRadialPulse 8s ease-in-out infinite;
+}
+@keyframes heroRadialPulse {
+  0%, 100% { opacity: 0.8; transform: scale(1);    }
+  50%       { opacity: 1.0; transform: scale(1.04); }
+}
+
+/* Anillos concéntricos tipo ripple */
+.hero-ripple-ring {
+  border-radius: 50%;
+  position: absolute;
+  border: 1px solid rgba(245, 184, 0, 0.08);
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: rippleBreath 7s ease-in-out infinite;
+}
+.hero-ripple-ring.ring-1 { width: 38vw; height: 38vw; animation-delay: 0s;   }
+.hero-ripple-ring.ring-2 { width: 62vw; height: 62vw; animation-delay: 1.8s; border-color: rgba(245,184,0,0.05); }
+.hero-ripple-ring.ring-3 { width: 88vw; height: 88vw; animation-delay: 3.5s; border-color: rgba(245,184,0,0.03); }
+
+@keyframes rippleBreath {
+  0%, 100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.6; }
+  50%       { transform: translate(-50%,-50%) scale(1.07); opacity: 0.2; }
+}
+
+/* Orbes de luz animados */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  animation: orbFloat 12s ease-in-out infinite;
+}
+.hero-orb-1 {
+  width: 500px; height: 500px;
+  top: -100px; left: -100px;
+  background: radial-gradient(circle, rgba(245,184,0,0.06) 0%, transparent 70%);
+  animation-delay: 0s;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  top: 20%; right: -80px;
+  background: radial-gradient(circle, rgba(245,184,0,0.05) 0%, transparent 70%);
+  animation-delay: 3s;
+}
+.hero-orb-3 {
+  width: 350px; height: 350px;
+  bottom: 0; left: 30%;
+  background: radial-gradient(circle, rgba(245,184,0,0.04) 0%, transparent 70%);
+  animation-delay: 6s;
+}
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1);   }
+  33%      { transform: translate(30px,-20px) scale(1.05); }
+  66%      { transform: translate(-20px,30px) scale(0.95); }
+}
+
+/* Formas geométricas decorativas */
+.geo { position: absolute; pointer-events: none; will-change: transform; }
+@keyframes geoFloat1 {
+  0%,100% { transform: rotate(45deg) translateY(0px);   }
+  50%      { transform: rotate(45deg) translateY(-18px); }
+}
+@keyframes geoFloat2 {
+  0%,100% { transform: rotate(12deg) translateY(0px);  }
+  50%      { transform: rotate(12deg) translateY(-12px); }
+}
+@keyframes geoSpin {
+  to { transform: rotate(360deg); }
+}
+.geo-1 { animation: geoFloat1 6s  ease-in-out infinite; }
+.geo-2 { animation: geoFloat2 8s  ease-in-out infinite; }
+.geo-3 { animation: geoFloat1 5s  ease-in-out infinite 1s; }
+.geo-4 { animation: geoFloat2 7s  ease-in-out infinite 2s; }
+.geo-spin { animation: geoSpin 20s linear infinite; }
+
+/* ============================================================
+   HERO — ANIMACIONES DE ENTRADA (clases activadas por JS)
+============================================================= */
+
+/* Elementos comienzan invisibles */
+.hero-anim {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+/* Badge */
+.hero-anim.anim-badge {
+  transform: translateY(-16px);
+  transition: opacity 0.6s var(--ease-spring),
+              transform 0.6s var(--ease-spring);
+}
+.hero-anim.anim-badge.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Título — cada línea */
+.hero-anim.anim-title-1 {
+  transform: translateY(50px) skewY(2deg);
+  transition: opacity 0.8s var(--ease-spring),
+              transform 0.8s var(--ease-spring);
+}
+.hero-anim.anim-title-2 {
+  transform: translateY(60px) skewY(2deg);
+  transition: opacity 0.8s var(--ease-spring),
+              transform 0.8s var(--ease-spring);
+  transition-delay: 0.1s;
+}
+.hero-anim.anim-title-3 {
+  transform: translateY(40px);
+  transition: opacity 0.7s var(--ease-spring),
+              transform 0.7s var(--ease-spring);
+  transition-delay: 0.18s;
+}
+.hero-anim.anim-title-1.is-in,
+.hero-anim.anim-title-2.is-in,
+.hero-anim.anim-title-3.is-in {
+  opacity: 1;
+  transform: translateY(0) skewY(0deg);
+}
+
+/* Subtítulo */
+.hero-anim.anim-sub {
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out),
+              transform 0.7s var(--ease-out);
+  transition-delay: 0.08s;
+}
+.hero-anim.anim-sub.is-in { opacity: 1; transform: translateY(0); }
+
+/* CTAs */
+.hero-anim.anim-ctas {
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-spring),
+              transform 0.6s var(--ease-spring);
+}
+.hero-anim.anim-ctas.is-in { opacity: 1; transform: translateY(0); }
+
+/* Trust pills */
+.hero-anim.anim-trust {
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out);
+}
+.hero-anim.anim-trust.is-in { opacity: 1; transform: translateY(0); }
+
+/* Stat cards — escalonadas */
+.hero-anim.anim-stat {
+  transform: translateY(32px) scale(0.9);
+  transition: opacity 0.6s var(--ease-bounce),
+              transform 0.6s var(--ease-bounce);
+}
+.hero-anim.anim-stat.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ============================================================
+   STAT CARDS — tilt 3D hover
+============================================================= */
+.stat-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s var(--ease-out),
+              box-shadow 0.3s var(--ease-out);
+  cursor: default;
+}
+.stat-card:hover {
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* ============================================================
+   CTA PRIMARY — shimmer + glow
+============================================================= */
+.cta-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-spring),
+              box-shadow 0.3s var(--ease-out),
+              background 0.2s var(--ease-in-out);
+}
+.cta-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255,255,255,0.25) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s var(--ease-out);
+}
+.cta-primary:hover::before { transform: translateX(100%); }
+.cta-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 40px rgba(245,184,0,0.5), 0 12px 24px rgba(0,0,0,0.3);
+}
+.cta-primary:active { transform: scale(0.97); }
+
+/* CTA secondary hover */
+a[href="#servicios"] {
+  transition: border-color 0.25s var(--ease-out),
+              color 0.25s var(--ease-out),
+              transform 0.3s var(--ease-spring),
+              background 0.25s var(--ease-out);
+}
+a[href="#servicios"]:hover {
+  transform: translateY(-2px);
+  background: rgba(245,184,0,0.05);
+}
+
+/* ============================================================
+   BOTÓN PULSANTE — glow amarillo en CTA (animación continua)
+============================================================= */
+@keyframes ctaGlowPulse {
+  0%, 100% { box-shadow: 0 0 0   0 rgba(245,184,0,0.4); }
+  50%       { box-shadow: 0 0 30px 8px rgba(245,184,0,0.15); }
+}
+.cta-pulse {
+  animation: ctaGlowPulse 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   WHATSAPP FLOTANTE
+============================================================= */
+#whatsappBtn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9998;
+  transition: transform 0.3s var(--ease-bounce);
+}
+#whatsappBtn:hover { transform: scale(1.12) rotate(-5deg); }
+
+.wa-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  animation: waPulse 2.4s ease-out infinite;
+}
+@keyframes waPulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(1.9); opacity: 0;   }
+  100% { transform: scale(1.9); opacity: 0;   }
+}
+
+/* ============================================================
+   CANVAS PARTÍCULAS
+============================================================= */
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s var(--ease-out);
+}
+#heroCanvas.is-visible { opacity: 1; }
+
+/* ============================================================
+   GRID PATTERN (decorativo)
+============================================================= */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ============================================================
+   SCROLL REVEAL — secciones bajo el hero
+============================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s var(--ease-spring),
+              transform 0.65s var(--ease-spring);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal:nth-child(1) { transition-delay: 0.05s; }
+.reveal:nth-child(2) { transition-delay: 0.12s; }
+.reveal:nth-child(3) { transition-delay: 0.19s; }
+.reveal:nth-child(4) { transition-delay: 0.26s; }
+.reveal:nth-child(5) { transition-delay: 0.33s; }
+.reveal:nth-child(6) { transition-delay: 0.40s; }
+
+/* ============================================================
+   SERVICE CARDS — hover premium
+============================================================= */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-spring),
+              border-color 0.3s var(--ease-out),
+              box-shadow 0.35s var(--ease-out);
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease-spring);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,184,0,0.2);
+}
+
+/* ============================================================
+   BENEFIT CARDS — borde izquierdo en hover
+============================================================= */
+.benefit-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease-out),
+              transform 0.3s var(--ease-spring);
+}
+.benefit-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0%;
+  background: var(--yellow);
+  border-radius: 0 2px 2px 0;
+  transition: height 0.4s var(--ease-spring);
+}
+.benefit-card:hover::after  { height: 100%; }
+.benefit-card:hover { transform: translateX(4px); }
+
+/* ============================================================
+   SELECT — custom arrow
+============================================================= */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23888888'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+select option { background: #181818; color: #fff; }
+
+/* ============================================================
+   STEP CARDS
+============================================================= */
+@keyframes stepGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,184,0,0); }
+  50%       { box-shadow: 0 0 20px 4px rgba(245,184,0,0.25); }
+}
+.step-card:first-child > div:first-child {
+  animation: stepGlow 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   NAVEGACIÓN — hover underline animado
+============================================================= */
+.nav-link {
+  position: relative;
+  transition: color 0.2s var(--ease-out);
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--yellow);
+  transition: width 0.3s var(--ease-spring);
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ============================================================
+   HERO BG — breathing scale animation continua
+============================================================= */
+@keyframes heroBgBreath {
+  0%, 100% { transform: scale(1.05); }
+  50%       { transform: scale(1.08); }
+}
+.hero-bg-img.is-visible {
+  opacity: 1;
+  animation: heroBgBreath 20s ease-in-out infinite;
+}
+
+/* ============================================================
+   GALERÍA DE PROYECTOS — overlay hover
+============================================================= */
+.gallery-item {
+  cursor: pointer;
+}
+.gallery-overlay {
+  transition: opacity 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Cards de servicios con imagen — imagen zoom suave */
+.service-card img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.service-card:hover img {
+  transform: scale(1.08);
+}
+
+/* Paso proceso — imagen zoom */
+.step-card img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.step-card:hover img {
+  transform: scale(1.06);
+}
+
+/* ============================================================
+   SCROLL INDICATOR ANIMADO
+============================================================= */
+.scroll-wheel {
+  animation: scrollWheelDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollWheelDrop {
+  0%   { transform: translateY(0);   opacity: 1;   }
+  60%  { transform: translateY(12px); opacity: 0;  }
+  61%  { transform: translateY(0);   opacity: 0;   }
+  100% { transform: translateY(0);   opacity: 1;   }
+}
+
+/* Stat card con delay CSS variable */
+.hero-anim.anim-stat {
+  transition-delay: var(--delay, 0ms) !important;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================= */
+@media (max-width: 640px) {
+  .geo { display: none; }
+  .hero-orb { opacity: 0.5; }
+  .hero-ripple-ring.ring-2,
+  .hero-ripple-ring.ring-3 { display: none; }
+  .loader-brand-name { font-size: 18px; }
+  .loader-logo-ring { width: 96px; height: 96px; }
+}
+
+@media print {
+  #siteLoader, #whatsappBtn, canvas, .geo, .hero-orb { display: none !important; }
+}
